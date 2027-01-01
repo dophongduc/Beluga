@@ -1,0 +1,6 @@
+{
+  "name": "Phosphor Local",
+  "description": "A clean Material Design 3 workspace for chatting, solving math and geometry, and translating offline with local AI models via WebGPU or Ollama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

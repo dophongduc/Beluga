@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  .dark,
+  [data-accent="coral"] {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Material Design 3 — Coral Dark Tonal System */
+    --md-bg: #141010;
+    --md-surface-lowest: #0F0C0C;
+    --md-surface-low: #1B1515;
+    --md-surface: #211A1A;
+    --md-surface-container: #282020;
+    --md-surface-high: #322727;
+    --md-surface-highest: #3C2F2F;
+
+    --md-on-surface: #F6ECEA;
+    --md-on-surface-var: #C9B5B1;
+    --md-outline: #8D7470;
+    --md-outline-var: rgba(255, 138, 122, 0.16);
+    --md-border-subtle: rgba(246, 236, 234, 0.08);
+
+    /* Coral Primary & Tonal Containers */
+    --md-primary: #FF8A7A;
+    --md-primary-mid: #FFA092;
+    --md-primary-deep: #E06252;
+    --md-primary-soft: #FFDAD4;
+    --md-on-primary: #4D120B;
+    --md-primary-container: rgba(255, 138, 122, 0.16);
+    --md-on-primary-container: #FFDAD4;
+    --md-secondary-container: rgba(255, 179, 167, 0.13);
+    --md-on-secondary-container: #FFE2DD;
+    --md-tertiary-container: rgba(244, 143, 177, 0.14);
+    --md-on-tertiary-container: #FFD8E4;
+    --md-tonal-tint: #FF8A7A;
+    --md-scrim-tint: rgba(255, 138, 122, 0.14);
+
+    --accent-border: rgba(255, 138, 122, 0.24);
+    --accent-border-strong: rgba(255, 138, 122, 0.48);
+
+    /* Semantic Feedback */
+    --md-success: #7EE0A3;
+    --md-success-container: rgba(126, 224, 163, 0.14);
+    --md-on-success-container: #BCEFD0;
+    --md-warning: #FBC774;
+    --md-warning-container: rgba(251, 199, 116, 0.14);
+    --md-on-warning-container: #FDE5B8;
+    --md-error: #FFB4AB;
+    --md-error-container: rgba(255, 180, 171, 0.16);
+    --md-on-error-container: #FFDAD6;
+
+    /* State Layers & Elevations */
+    --md-state-hover: rgba(255, 138, 122, 0.08);
+    --md-state-press: rgba(255, 138, 122, 0.15);
+    --md-hover-tint: rgba(255, 138, 122, 0.09);
+
+    --md-shadow-1: 0 2px 8px rgba(8, 5, 5, 0.26), 0 0 0 1px rgba(246, 236, 234, 0.06);
+    --md-shadow-2: 0 10px 24px -8px rgba(6, 3, 3, 0.56), 0 0 0 1px rgba(255, 138, 122, 0.12);
+    --apple-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--md-bg);
+    color: var(--md-on-surface);
+    font-family: var(--font-sans);
+    text-rendering: auto;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ---------------- Material 3 Typography Scale ---------------- */
+
+.font-md-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.font-md-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  line-height: 1.22;
+  letter-spacing: -0.028em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.type-title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.type-heading {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.type-body {
+  font-size: 0.875rem;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+}
+
+.type-ui {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  font-weight: 500;
+}
+
+.type-meta {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ---------------- Smooth M3 Scrollbars ---------------- */
+
+.md-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.md-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.md-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 138, 122, 0.22);
+  border-radius: 9999px;
+}
+
+.md-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 138, 122, 0.42);
+}
+
+.md-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 138, 122, 0.22) transparent;
+}
+
+/* ---------------- KaTeX Math Rendering ---------------- */
+
+.md-katex .katex {
+  color: var(--md-on-surface);
+  font-size: 1.05em;
+}
+
+.md-katex .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.md-katex .katex .frac-line,
+.md-katex .katex .overline .overline-line,
+.md-katex .katex .underline .underline-line {
+  border-bottom-color: var(--md-on-surface);
+}
+
+/* ---------------- Material 3 Coral Dark & Apple Pill Surfaces ---------------- */
+
+.apple-canvas,
+.liquid-canvas {
+  position: relative;
+  background-color: var(--md-bg);
+  background-image:
+    radial-gradient(60% 42% at 50% 0%, rgba(255, 138, 122, 0.07) 0%, transparent 72%);
+}
+
+/* M3 Elevated Dialog / Sheet Surface */
+.apple-glass,
+.glass-layer-3 {
+  background-color: rgba(33, 26, 26, 0.97);
+  border: 1px solid var(--md-border-subtle);
+  box-shadow: var(--md-shadow-2), var(--apple-highlight);
+}
+
+/* M3 Recessed Tonal Container / Pill Track */
+.apple-glass-subtle,
+.glass-layer-1 {
+  background-color: var(--md-surface-low);
+  border: 1px solid var(--md-border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* M3 Tonal Card */
+.m3-tonal-card,
+.glass-layer-2 {
+  background-color: var(--md-surface-container);
+  border: 1px solid var(--md-border-subtle);
+  box-shadow: var(--apple-highlight);
+}
+
+/* M3 Active Coral Navigation / Selection Pill */
+.m3-nav-active {
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: 1px solid var(--accent-border);
+  box-shadow: inset 0 1px 0 rgba(255, 218, 212, 0.14);
+}
+
+.accent-focus-ring:focus-within {
+  border-color: var(--accent-border-strong);
+  box-shadow:
+    0 0 0 3px rgba(255, 138, 122, 0.12),
+    var(--md-shadow-2);
+}
+
+.accent-drop-ring {
+  box-shadow: 0 0 0 2px var(--md-primary), 0 0 28px rgba(255, 138, 122, 0.22);
+}
+
+/* Apple Pill Surfaces */
+.apple-pill-active {
+  background-color: var(--md-surface-high);
+  color: var(--md-on-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(6, 3, 3, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.apple-pill-primary {
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+  border: 1px solid rgba(255, 218, 212, 0.35);
+  box-shadow:
+    0 6px 18px -6px rgba(255, 138, 122, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.apple-pill-primary:hover:not(:disabled) {
+  background-color: var(--md-primary-mid);
+}
+
+.m3-state-layer:hover:not(:disabled) {
+  background-color: var(--md-state-hover);
+}
+
+.m3-state-layer:active:not(:disabled) {
+  background-color: var(--md-state-press);
+}
+
+.apple-pill-btn {
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 130ms ease;
+}
+
+.apple-pill-btn:hover:not(:disabled).m3-lift {
+  background-color: var(--md-surface-high);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.apple-pill-btn:active:not(:disabled),
+.apple-pill-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.apple-pill-btn:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* ---------------- Pixel Whale Mascot Animations ---------------- */
+
+@keyframes whale-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes whale-breach {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  28% {
+    transform: translateY(-20px) rotate(-14deg) scale(1.06);
+  }
+  58% {
+    transform: translateY(-16px) rotate(10deg) scale(1.04);
+  }
+  82% {
+    transform: translateY(3px) rotate(3deg) scale(0.98, 1.02);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes whale-wave-shift {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes whale-bubble-rise {
+  0% {
+    transform: translateY(0px) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-22px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes whale-heart-pop {
+  0% {
+    transform: translateY(0px) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.15);
+  }
+  100% {
+    transform: translateY(-28px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-whale-bob {
+  animation: whale-bob 2.2s ease-in-out infinite;
+}
+
+.animate-whale-breach {
+  animation: whale-breach 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-whale-wave {
+  animation: whale-wave-shift 2.4s linear infinite;
+}
+
+.animate-whale-bubble {
+  animation: whale-bubble-rise 1.4s ease-out forwards;
+}
+
+.animate-whale-heart {
+  animation: whale-heart-pop 0.95s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-whale-bob,
+  .animate-whale-breach,
+  .animate-whale-wave,
+  .animate-whale-bubble,
+  .animate-whale-heart {
+    animation: none;
+  }
+  .apple-pill-btn,
+  .apple-pill-primary {
+    transition: none;
+  }
+}
