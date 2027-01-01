@@ -72,4 +72,4 @@ The installer output folder also contains a `.sha256` sidecar file.
 
 ## License
 
-No license has been specified yet.
+Licensed under the [Eclipse Public License 2.0](./LICENSE) (EPL-2.0).
