@@ -60,6 +60,16 @@ The NSIS setup executable is written to:
 src-tauri/target/release/bundle/nsis/
 ```
 
+## Verify the installer
+
+The SHA-256 checksum for `Beluga_0.1.0_x64-setup.exe` is recorded in [SHA256SUMS.txt](./SHA256SUMS.txt). On Windows, compare it with:
+
+```powershell
+Get-FileHash .\Beluga_0.1.0_x64-setup.exe -Algorithm SHA256
+```
+
+The installer output folder also contains a `.sha256` sidecar file.
+
 ## License
 
 No license has been specified yet.
